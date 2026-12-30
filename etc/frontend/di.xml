@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) SemBricks (https://sembricks.com)
+ * See LICENSE for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Sembricks\Antispam\Observer\GuardRegistration" type="Sembricks\Antispam\Observer\GuardForm">
+        <arguments>
+            <argument name="form" xsi:type="const">Sembricks\Antispam\Model\Config::FORM_REGISTRATION</argument>
+            <argument name="redirectPath" xsi:type="string">customer/account/create</argument>
+            <argument name="nameFields" xsi:type="array">
+                <item name="firstname" xsi:type="string">firstname</item>
+                <item name="lastname" xsi:type="string">lastname</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Sembricks\Antispam\Observer\GuardContact" type="Sembricks\Antispam\Observer\GuardForm">
+        <arguments>
+            <argument name="form" xsi:type="const">Sembricks\Antispam\Model\Config::FORM_CONTACT</argument>
+            <argument name="redirectPath" xsi:type="string">contact/index</argument>
+            <argument name="nameFields" xsi:type="array">
+                <item name="name" xsi:type="string">name</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Sembricks\Antispam\Observer\GuardNewsletter" type="Sembricks\Antispam\Observer\GuardForm">
+        <arguments>
+            <argument name="form" xsi:type="const">Sembricks\Antispam\Model\Config::FORM_NEWSLETTER</argument>
+            <argument name="redirectPath" xsi:type="string"></argument>
+        </arguments>
+    </virtualType>
+</config>

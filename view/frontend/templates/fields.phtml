@@ -1,0 +1,35 @@
+<?php
+/**
+ * Copyright (c) SemBricks (https://sembricks.com)
+ * See LICENSE for license details.
+ *
+ * Honeypot and timer fields inside a protected form (registration, contact).
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \Sembricks\Antispam\ViewModel\Fields $viewModel */
+$viewModel = $block->getData('view_model');
+$form = (string)$block->getData('antispam_form');
+if (!$viewModel || !$viewModel->isActive($form)) {
+    return;
+}
+$honeypot = $escaper->escapeHtmlAttr($viewModel->getHoneypotField());
+?>
+<?php if ($viewModel->isHoneypotEnabled()): ?>
+    <?php // Visually hidden but a real text input: form-filling bots fill it in, people never see it. ?>
+<div class="field sembricks-antispam" aria-hidden="true"
+     style="position:absolute !important;left:-10000px !important;top:auto;width:1px;height:1px;overflow:hidden;">
+    <label for="<?= /* @noEscape */ $honeypot ?>"><?= $escaper->escapeHtml(__('Leave this field empty')) ?></label>
+    <input type="text" name="<?= /* @noEscape */ $honeypot ?>" id="<?= /* @noEscape */ $honeypot ?>"
+           value="" tabindex="-1" autocomplete="off"/>
+</div>
+<?php endif; ?>
+<?php if ($viewModel->isTimerEnabled()): ?>
+<input type="hidden" name="<?= $escaper->escapeHtmlAttr($viewModel->getTimerField()) ?>" value=""
+       data-sembricks-antispam-timer="1"/>
+<script type="text/x-magento-init">
+    {"*": {"Sembricks_Antispam/js/antispam": {}}}
+</script>
+<?php endif; ?>

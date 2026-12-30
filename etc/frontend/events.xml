@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) SemBricks (https://sembricks.com)
+ * See LICENSE for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="controller_action_predispatch_customer_account_createpost">
+        <observer name="sembricks_antispam_registration" instance="Sembricks\Antispam\Observer\GuardRegistration"/>
+    </event>
+    <event name="controller_action_predispatch_contact_index_post">
+        <observer name="sembricks_antispam_contact" instance="Sembricks\Antispam\Observer\GuardContact"/>
+    </event>
+    <event name="controller_action_predispatch_newsletter_subscriber_new">
+        <observer name="sembricks_antispam_newsletter" instance="Sembricks\Antispam\Observer\GuardNewsletter"/>
+    </event>
+</config>

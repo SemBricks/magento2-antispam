@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) SemBricks (https://sembricks.com)
+ * See LICENSE for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="form.additional.info">
+            <block class="Magento\Framework\View\Element\Template" name="sembricks.antispam.contact"
+                   template="Sembricks_Antispam::fields.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Sembricks\Antispam\ViewModel\Fields</argument>
+                    <argument name="antispam_form" xsi:type="string">contact</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

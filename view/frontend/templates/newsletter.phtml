@@ -1,0 +1,26 @@
+<?php
+/**
+ * Copyright (c) SemBricks (https://sembricks.com)
+ * See LICENSE for license details.
+ *
+ * The newsletter form has no container for extra fields: the browser script adds them to the form.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \Sembricks\Antispam\ViewModel\Fields $viewModel */
+$viewModel = $block->getData('view_model');
+if (!$viewModel || !$viewModel->isActive(\Sembricks\Antispam\Model\Config::FORM_NEWSLETTER)) {
+    return;
+}
+$options = [
+    'inject' => true,
+    'honeypot' => $viewModel->isHoneypotEnabled() ? $viewModel->getHoneypotField() : '',
+    'timer' => $viewModel->isTimerEnabled() ? $viewModel->getTimerField() : '',
+];
+$init = ['form.subscribe, #newsletter-validate-detail' => ['Sembricks_Antispam/js/antispam' => $options]];
+?>
+<script type="text/x-magento-init">
+    <?= /* @noEscape */ json_encode($init) ?>
+</script>

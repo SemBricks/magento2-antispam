@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) SemBricks (https://sembricks.com)
+ * See LICENSE for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="sembricks_antispam" translate="label" sortOrder="900" showInDefault="1" showInWebsite="1">
+            <label>Antispam</label>
+            <tab>customer</tab>
+            <resource>Sembricks_Antispam::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1">
+                <label>General</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" canRestore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="forms" translate="label comment" type="multiselect" sortOrder="20" showInDefault="1" showInWebsite="1" canRestore="1">
+                    <label>Protect Forms</label>
+                    <source_model>Sembricks\Antispam\Model\Config\Source\Forms</source_model>
+                    <comment>Flush the cache after changing this.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="log" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" canRestore="1">
+                    <label>Log Blocked Submissions</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Writes form, reason, IP address and email address of every blocked submission to var/log/sembricks_antispam.log.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="checks" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1">
+                <label>Checks</label>
+                <field id="honeypot" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" canRestore="1">
+                    <label>Honeypot Field</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Adds a text field that people never see. Bots fill in every field; a submission with this field filled in is rejected.</comment>
+                </field>
+                <field id="honeypot_field" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" canRestore="1">
+                    <label>Honeypot Field Name</label>
+                    <comment>Letters, digits and underscores. Avoid names browsers autofill (such as "email", "phone" or "url").</comment>
+                    <validate>required-entry validate-code</validate>
+                    <depends>
+                        <field id="honeypot">1</field>
+                    </depends>
+                </field>
+                <field id="min_seconds" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" canRestore="1">
+                    <label>Minimum Seconds to Fill In</label>
+                    <comment>Submissions made faster than this (measured in the browser) are rejected, and so are submissions from clients that do not run JavaScript. 0 = off.</comment>
+                    <validate>validate-zero-or-greater validate-digits</validate>
+                </field>
+                <field id="name_blocklist" translate="label comment" type="textarea" sortOrder="40" showInDefault="1" showInWebsite="1" canRestore="1">
+                    <label>Name Blocklist</label>
+                    <comment>One term per line, not case sensitive. Rejects registrations whose first or last name, and contact messages whose name, contains a term. Spaces around a term count: " btc " only matches the separate word.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
